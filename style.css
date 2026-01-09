@@ -1,0 +1,77 @@
+body {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    background-color: white;
+    color: black;
+    transition: 0.3s ease-in;
+}
+
+body h1 {
+    display: block;
+}
+
+body.dark-theme {
+    background-color: black;
+    color: white;
+}
+
+
+
+/* The CSS */
+.netflix-toggle {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 30px;
+}
+
+/* Hide the default checkbox */
+.netflix-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* The Track (The red background) */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #e50914;
+    /* Netflix Red */
+    transition: .4s;
+    border-radius: 34px;
+}
+
+/* The Circle (The white knob) */
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+/* When checked, the circle moves to the right */
+input:checked+.slider:before {
+    transform: translateX(30px);
+}
+
+/* Optional: Darken red when "off" if you want 
+   the classic toggle look, or keep it solid red! */
+input:not(:checked)+.slider {
+    background-color: #333;
+    /* Dark gray for "off" state */
+}
+
+.heading{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
